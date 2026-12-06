@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panda Royale — A World of Little Luxuries</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Announcement -->
+  <div class="announcement-bar">
+    ✨ Complimentary Royal Gift Wrapping on Orders Over $75 • Use Code <strong>ROYALE20</strong> for 20% Off ✨
+  </div>
+
+  <!-- Header & Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap" onclick="navigateTo('home')">
+        <img src="assets/logo.jpg" alt="Panda Royale Logo" />
+        <div class="logo-text">
+          <h1>PANDA ROYALE</h1>
+          <span>A World of Little Luxuries</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul id="mainNav">
+          <li><a data-page="home" class="active" onclick="navigateTo('home')">Home</a></li>
+          <li><a data-page="about" onclick="navigateTo('about')">About Us</a></li>
+          <li><a data-page="collections" onclick="navigateTo('collections')">Collections</a></li>
+          <li><a data-page="gifts" onclick="navigateTo('gifts')">Gifts & Offers</a></li>
+          <li><a data-page="shop" onclick="navigateTo('shop')">Shop</a></li>
+          <li><a data-page="bestsellers" onclick="navigateTo('bestsellers')">Best Sellers</a></li>
+          <li><a data-page="contact" onclick="navigateTo('contact')">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="navigateTo('account')">👑 My Account</button>
+        <button class="icon-btn" onclick="navigateTo('cart')">
+          🛍️ Cart <span class="cart-badge" id="nav-cart-count">1</span>
+        </button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HOMEPAGE ==================== -->
+  <main id="page-home" class="page-view active">
+    <!-- Welcome Banner -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="section-tag">Welcome to Panda Royale</span>
+          <h1>Discover a World of <span>Little Luxuries</span></h1>
+          <p>
+            From royal plush companions and custom charm jewelry to pastel bamboo stationery and limited-edition streetwear—every piece is crafted to bring warmth, wonder, and everyday elegance into your life.
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn-primary" onclick="navigateTo('shop')">🛍️ Shop Now</button>
+            <button class="btn-secondary" onclick="navigateTo('gifts')">🎁 Build a Gift Box</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/logo.jpg" alt="Panda Royale Mascot & Emblem" />
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="container">
+      <div class="section-header">
+        <span class="section-tag">Just Landed</span>
+        <h2>New Arrivals</h2>
+        <p>Freshly unboxed stationery suites, 2026 starlight planners, and cozy royal apparel.</p>
+      </div>
+      <div class="grid-4" id="home-new-arrivals"></div>
+    </section>
+
+    <!-- Best Selling Products -->
+    <section class="container" style="padding-top: 10px;">
+      <div class="section-header">
+        <span class="section-tag">Customer Favorites</span>
+        <h2>Best Selling Products</h2>
+        <p>Our most-loved panda treasures adored by collectors and gift-givers worldwide.</p>
+      </div>
+      <div class="grid-4" id="home-best-sellers"></div>
+      <div style="text-align: center; margin-top: 32px;">
+        <button class="btn-secondary" onclick="navigateTo('bestsellers')">View All Best Sellers →</button>
+      </div>
+    </section>
+
+    <!-- Product Curation / Collections Showcase -->
+    <section class="container" style="padding-top: 10px;">
+      <div class="section-header">
+        <span class="section-tag">Curated Worlds</span>
+        <h2>Royal Product Curation</h2>
+        <p>Explore our eight signature universes designed for gifting, journaling, home comfort, and style.</p>
+      </div>
+      <div class="card-panel" style="padding: 20px; text-align: center;">
+        <img src="assets/collections_banner.jpg" alt="Panda Royale Curated Collections" style="width: 100%; border-radius: 16px; margin-bottom: 24px;" />
+        <div class="grid-4" style="text-align: left;">
+          <div>
+            <h4>🎁 Panda Mystery Box</h4>
+            <p style="font-size:0.88rem; color: var(--text-muted);">Unbox curated luxury surprises wrapped in gold ribbon.</p>
+          </div>
+          <div>
+            <h4>🎨 Panda Colour Collection</h4>
+            <p style="font-size:0.88rem; color: var(--text-muted);">Soft pastel plush companions in pink, lilac, mint & classic.</p>
+          </div>
+          <div>
+            <h4>🛠️ Build Your Own Panda</h4>
+            <p style="font-size:0.88rem; color: var(--text-muted);">Customize outfits, crowns, and accessories for your friend.</p>
+          </div>
+          <div>
+            <h4>💎 Panda Charm Studio</h4>
+            <p style="font-size:0.88rem; color: var(--text-muted);">Gold-plated bracelets & delicate enamel panda charms.</p>
+          </div>
+        </div>
+        <div style="margin-top: 28px;">
+          <button class="btn-primary" onclick="navigateTo('collections')">Explore All Collections</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="container" style="padding-top: 10px;">
+      <div class="offer-banner">
+        <div>
+          <span class="section-tag">Limited-Time Royal Offer</span>
+          <h2>Create Your Custom Gift Box & Save 20%</h2>
+          <p>Mix and match any plush companion, stationery suite, and keepsake mug in our signature black-and-gold gift box with a personalized wax-sealed note.</p>
+          <div class="promo-code-box">CODE: ROYALE20</div><br />
+          <button class="btn-primary" onclick="navigateTo('gifts')">Start Customizing Now</button>
+        </div>
+        <div style="text-align: center;">
+          <img src="assets/stationery_set.jpg" alt="Special Offer Stationery Bundle" style="width: 100%; max-width: 340px; border-radius: 20px; border: 3px solid var(--gold);" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="container" style="padding-top: 10px;">
+      <div class="section-header">
+        <span class="section-tag">Royal Testimonials</span>
+        <h2>Loved by Thousands</h2>
+        <p>Hear what our community has to say about their Panda Royale unboxing experience.</p>
+      </div>
+      <div class="grid-3">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"The Royal Panda Mystery Box felt like opening a luxury boutique gift! Every single item inside—from the gold charm bracelet to the mini notebook—was breathtaking."</p>
+          <div class="reviewer">— Ananya K., Verified Buyer</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Ordered the Bamboo Breeze Stationery Suite and 2026 Spiral Planners for my sister's birthday. The quality and pastel packaging exceeded all expectations!"</p>
+          <div class="reviewer">— Rohan M., Gold Crown Member</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"The Warm Glow Panda Night Lamp sits right on my desk. It brings instant calm every evening, and the customer concierge was so sweet with my gift note."</p>
+          <div class="reviewer">— Priya S., Verified Buyer</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 2. ABOUT THE BUSINESS ==================== -->
+  <section id="page-about" class="page-view">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Royal Story</span>
+        <h2>About Panda Royale</h2>
+        <p>Where whimsical charm meets boutique craftsmanship.</p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <img src="assets/logo.jpg" alt="Panda Royale Brand Story" style="width: 100%; border-radius: 24px; border: 3px solid var(--gold); box-shadow: var(--shadow-soft);" />
+        </div>
+        <div class="card-panel">
+          <h3 style="font-size: 1.6rem; margin-bottom: 14px;">A World of Little Luxuries</h3>
+          <p style="margin-bottom: 16px; color: var(--text-muted);">
+            Founded with a passion for turning everyday objects into cherished keepsakes, <strong>Panda Royale</strong> celebrates the joy of thoughtful gifting and playful sophistication.
+          </p>
+          <p style="margin-bottom: 16px; color: var(--text-muted);">
+            Whether it is a hand-finished plush wearing a golden crown, a silky-smooth 2026 planner, or a street-style organic cotton hoodie, every Panda Royale creation is designed to spark delight from the moment you untie our signature gold ribbon.
+          </p>
+          <div class="grid-2" style="gap: 16px; margin-top: 24px;">
+            <div style="background: var(--bg-cream); padding: 16px; border-radius: 12px;">
+              <h4 style="color: var(--gold-dark);">👑 Boutique Quality</h4>
+              <p style="font-size: 0.86rem; color: var(--text-muted);">Ethically crafted materials, plush fabrics, and archival-grade stationery.</p>
+            </div>
+            <div style="background: var(--bg-cream); padding: 16px; border-radius: 12px;">
+              <h4 style="color: var(--gold-dark);">🎁 Gift-Ready Always</h4>
+              <p style="font-size: 0.86rem; color: var(--text-muted);">Every order arrives in keepsake packaging ready to delight someone special.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. COLLECTIONS ==================== -->
+  <section id="page-collections" class="page-view">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Curated Categories</span>
+        <h2>Signature Collections</h2>
+        <p>Browse our themed collections across plush, stationery, apparel, and home lifestyle.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 36px;">
+        <div class="card-panel">
+          <img src="assets/collections_banner.jpg" alt="8 Signature Collections" style="width: 100%; height: 260px; object-fit: cover; border-radius: 14px; margin-bottom: 18px;" />
+          <h3>The Complete Royal Showcase</h3>
+          <p style="color: var(--text-muted); margin: 10px 0 18px;">Mystery Boxes, Colour Collection Plushies, Build-Your-Own Panda Kits, Charm Studio Jewelry, Glow Lamps, Fashion Totes, and Home Essentials.</p>
+          <button class="btn-primary" onclick="navigateTo('shop')">Shop Full Catalog</button>
+        </div>
+
+        <div class="card-panel">
+          <img src="assets/stationery_set.jpg" alt="Stationery & Creativity Kits" style="width: 100%; height: 260px; object-fit: cover; border-radius: 14px; margin-bottom: 18px;" />
+          <h3>Panda Creativity & Stationery</h3>
+          <p style="color: var(--text-muted); margin: 10px 0 18px;">Bamboo zip pouches, multicolor panda gel pens, mini desktop staplers, bookmarks, and pastel spiral notebooks.</p>
+          <button class="btn-primary" onclick="navigateTo('shop')">Explore Stationery</button>
+        </div>
+
+        <div class="card-panel">
+          <img src="assets/apparel_collection.jpg" alt="Panda Streetwear Apparel" style="width: 100%; height: 260px; object-fit: cover; border-radius: 14px; margin-bottom: 18px;" />
+          <h3>Royal Streetwear & Apparel</h3>
+          <p style="color: var(--text-muted); margin: 10px 0 18px;">Graphic skater tees, cozy retro hoodies, and limited-edition illustrated sweatshirts for effortless daily comfort.</p>
+          <button class="btn-primary" onclick="navigateTo('shop')">Explore Apparel</button>
+        </div>
+
+        <div class="card-panel">
+          <img src="assets/notebooks_collection.jpg" alt="2026 Spiral Planners" style="width: 100%; height: 260px; object-fit: cover; border-radius: 14px; margin-bottom: 18px;" />
+          <h3>2026 Dreamy Planners Edition</h3>
+          <p style="color: var(--text-muted); margin: 10px 0 18px;">Gold coil-bound journals featuring disco-ball pandas, starry moons, and summer popsicle illustrations.</p>
+          <button class="btn-primary" onclick="navigateTo('shop')">Explore Planners</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. GIFTS & OFFERS (GIFT BUILDER) ==================== -->
+  <section id="page-gifts" class="page-view">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Bespoke Gifting</span>
+        <h2>Gift Offers & Custom Gift Box Builder</h2>
+        <p>Design a personalized Panda Royale gift box in three simple steps—complete with luxury ribbon packaging.</p>
+      </div>
+
+      <div class="gift-builder-box">
+        <h3 style="font-size: 1.5rem; margin-bottom: 20px;">🎁 Build Your Own Royal Gift Box ($64.99 Bundle Value)</h3>
+        <div class="builder-steps">
+          <div class="builder-group">
+            <label>1. Choose Keepsake Box Style</label>
+            <select id="gift-box-style">
+              <option value="Midnight Black & Gold Foil Box">Midnight Black & Gold Foil Box</option>
+              <option value="Blush Pink Velvet Ribbon Box">Blush Pink Velvet Ribbon Box</option>
+              <option value="Royal Cream & Bamboo Box">Royal Cream & Bamboo Box</option>
+            </select>
+          </div>
+          <div class="builder-group">
+            <label>2. Pick Your Panda Companion</label>
+            <select id="gift-plush">
+              <option value="Classic Crowned Panda Plush">Classic Crowned Panda Plush</option>
+              <option value="Pastel Pink Bowtie Panda">Pastel Pink Bowtie Panda</option>
+              <option value="Lavender Dream Panda">Lavender Dream Panda</option>
+              <option value="Mint Bamboo Panda">Mint Bamboo Panda</option>
+            </select>
+          </div>
+          <div class="builder-group">
+            <label>3. Select Luxury Add-On</label>
+            <select id="gift-extra">
+              <option value="Bamboo Stationery Pouch Set">Bamboo Stationery Pouch Set</option>
+              <option value="2026 Starlight Spiral Planner">2026 Starlight Spiral Planner</option>
+              <option value="Warm Glow Mini Panda Lamp">Warm Glow Mini Panda Lamp</option>
+              <option value="Gold Panda Charm Bracelet">Gold Panda Charm Bracelet</option>
+            </select>
+          </div>
+        </div>
+        <div class="builder-group" style="margin-bottom: 24px;">
+          <label>4. Personalized Gold-Foil Gift Message (Optional)</label>
+          <input type="text" id="gift-note" placeholder="e.g., Wishing you a world of little luxuries! Happy Birthday!" />
+        </div>
+        <button class="btn-primary" onclick="addCustomGiftBox()">✨ Add Custom Gift Box to Cart — $64.99</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. SHOP ALL ==================== -->
+  <section id="page-shop" class="page-view">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Boutique Catalog</span>
+        <h2>Shop Panda Royale</h2>
+        <p>Filter by category or explore our complete collection of little luxuries.</p>
+      </div>
+
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px;">
+        <button class="btn-secondary btn-primary filter-btn" onclick="filterShop('All', this)">All Products</button>
+        <button class="btn-secondary filter-btn" onclick="filterShop('Gift Boxes', this)">Gift Boxes</button>
+        <button class="btn-secondary filter-btn" onclick="filterShop('Stationery', this)">Stationery</button>
+        <button class="btn-secondary filter-btn" onclick="filterShop('Apparel', this)">Apparel</button>
+        <button class="btn-secondary filter-btn" onclick="filterShop('Plush & Charms', this)">Plush & Charms</button>
+        <button class="btn-secondary filter-btn" onclick="filterShop('Home Essentials', this)">Home Essentials</button>
+      </div>
+
+      <div class="grid-4" id="shop-all-products"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. BEST SELLERS ==================== -->
+  <section id="page-bestsellers" class="page-view">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Top Rated</span>
+        <h2>Royal Best Sellers</h2>
+        <p>Our highest-rated icons that sell out every season.</p>
+      </div>
+      <div class="grid-4" id="bestsellers-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. MY ACCOUNT ==================== -->
+  <section id="page-account" class="page-view">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Royal Loyalty Club</span>
+        <h2>My Account</h2>
+        <p>Manage your profile, view order history, and redeem your Royal Crown Points.</p>
+      </div>
+
+      <div class="grid-2" style="align-items: start;">
+        <div class="card-panel">
+          <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+            <div style="width:60px; height:60px; border-radius:50%; background:var(--gold-light); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">👑</div>
+            <div>
+              <h3 id="acc-name">Aarav Sharma</h3>
+              <p id="acc-email" style="color:var(--text-muted); font-size:0.9rem;">aarav.royale@example.com</p>
+              <span class="section-tag" style="margin-top:6px;">Gold Crown Member • <span id="acc-points">450</span> Pts</span>
+            </div>
+          </div>
+
+          <form onsubmit="updateProfile(event)">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="profile-name-input" placeholder="Enter new name" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="profile-email-input" placeholder="Enter new email" />
+            </div>
+            <button type="submit" class="btn-primary">Save Profile Changes</button>
+          </form>
+        </div>
+
+        <div class="card-panel">
+          <h3 style="margin-bottom: 18px;">Recent Order History</h3>
+          <div id="account-orders-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. CONTACT ==================== -->
+  <section id="page-contact" class="page-view">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Royal Concierge</span>
+        <h2>Contact Us</h2>
+        <p>Have a question about custom corporate gifts, orders, or collaborations? We'd love to hear from you.</p>
+      </div>
+
+      <div class="grid-2" style="align-items: start;">
+        <div class="card-panel">
+          <h3 style="margin-bottom: 16px;">Send Us a Message</h3>
+          <form onsubmit="submitContact(event)">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" required placeholder="Full Name" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <select>
+                <option>Order Inquiry</option>
+                <option>Custom Gift Box Request</option>
+                <option>Wholesale & Collaborations</option>
+                <option>General Feedback</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea rows="4" required placeholder="How can our Royal Concierge assist you?"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send Message</button>
+          </form>
+        </div>
+
+        <div class="card-panel">
+          <h3 style="margin-bottom: 16px;">Boutique Information</h3>
+          <p style="margin-bottom: 14px; color: var(--text-muted);"><strong>Flagship Studio:</strong> 24 Royal Bamboo Boulevard, Luxury District</p>
+          <p style="margin-bottom: 14px; color: var(--text-muted);"><strong>Concierge Email:</strong> concierge@pandaroyale.com</p>
+          <p style="margin-bottom: 14px; color: var(--text-muted);"><strong>Customer Care:</strong> +1 (800) 555-PANDA (Mon–Sat, 9 AM – 7 PM)</p>
+          <div style="background: var(--bg-cream); padding: 18px; border-radius: 14px; margin-top: 20px; border: 1px solid var(--border-soft);">
+            <h4>🎁 Corporate & Bulk Gifting</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Planning a special celebration or event? Ask about custom-branded Panda Royale gift boxes with gold foil embossing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. SHOPPING CART ==================== -->
+  <section id="page-cart" class="page-view">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Your Selection</span>
+        <h2>Shopping Cart</h2>
+        <p>Review your items and apply promo codes before proceeding to checkout.</p>
+      </div>
+
+      <div class="cart-layout">
+        <div class="card-panel">
+          <h3 style="margin-bottom: 12px;">Cart Items</h3>
+          <div id="cart-items-list"></div>
+          <div style="margin-top: 20px;">
+            <button class="btn-secondary" onclick="navigateTo('shop')">← Continue Shopping</button>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h3 style="margin-bottom: 18px;">Order Summary</h3>
+          <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+            <input type="text" id="promo-input" placeholder="Promo code (ROYALE20)" style="flex:1; padding:10px 12px; border:1px solid #D8CFC2; border-radius:10px;" />
+            <button class="btn-secondary" onclick="applyPromo()" style="padding: 10px 16px;">Apply</button>
+          </div>
+
+          <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+          <div class="summary-row"><span>Royal Discount</span><span id="cart-discount" style="color: green;">-$0.00</span></div>
+          <div class="summary-row"><span>Shipping</span><span id="cart-shipping">$0.00</span></div>
+          <div class="summary-total"><span>Total</span><span id="cart-total">$0.00</span></div>
+
+          <button class="btn-primary" style="width: 100%; margin-top: 22px;" onclick="navigateTo('checkout')">Proceed to Checkout →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. CHECKOUT ==================== -->
+  <section id="page-checkout" class="page-view">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Step 1 of 2</span>
+        <h2>Royal Checkout</h2>
+        <p>Enter your shipping destination for white-glove delivery.</p>
+      </div>
+
+      <div class="cart-layout">
+        <form class="card-panel" onsubmit="proceedToPayment(event)">
+          <h3 style="margin-bottom: 18px;">Shipping Details</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="ship-name" required value="Aarav Sharma" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" required value="+91 98765 43210" />
+            </div>
+            <div class="form-group full">
+              <label>Street Address</label>
+              <input type="text" id="ship-address" required placeholder="House/Apt No., Street Name" value="42 Golden Bamboo Avenue" />
+            </div>
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" id="ship-city" required value="Chennai" />
+            </div>
+            <div class="form-group">
+              <label>Postal / ZIP Code</label>
+              <input type="text" required value="600001" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 12px;">Continue to Payment →</button>
+        </form>
+
+        <div class="card-panel">
+          <h3 style="margin-bottom: 16px;">Checkout Overview</h3>
+          <div class="summary-row"><span>Items in Bag</span><span id="checkout-items-count">1</span></div>
+          <div class="summary-row"><span>Gift Packaging</span><span>Complimentary ✨</span></div>
+          <div class="summary-total"><span>Amount Due</span><span id="checkout-total">$49.99</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 11. PAYMENT ==================== -->
+  <section id="page-payment" class="page-view">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Step 2 of 2 • 256-Bit Encrypted</span>
+        <h2>Secure Payment</h2>
+        <p>Select your preferred payment method to complete your Panda Royale order.</p>
+      </div>
+
+      <div style="max-width: 640px; margin: 0 auto;">
+        <form class="card-panel" onsubmit="completeOrder(event)">
+          <h3 style="margin-bottom: 18px;">Choose Payment Method</h3>
+
+          <div class="payment-option selected" onclick="selectPaymentMethod(this, 'Credit / Debit Card')">
+            <span>💳</span>
+            <div>
+              <strong>Credit / Debit Card</strong>
+              <p style="font-size: 0.84rem; color: var(--text-muted);">Visa, Mastercard, RuPay, American Express</p>
+            </div>
+          </div>
+
+          <div id="card-fields" style="background: var(--bg-cream); padding: 18px; border-radius: 12px; margin-bottom: 16px;">
+            <div class="form-group">
+              <label>Cardholder Name</label>
+              <input type="text" value="Aarav Sharma" />
+            </div>
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" placeholder="•••• •••• •••• 4242" value="4532 •••• •••• 8890" />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="text" value="09/29" />
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="password" value="123" />
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-option" onclick="selectPaymentMethod(this, 'UPI / Digital Wallet')">
+            <span>📱</span>
+            <div>
+              <strong>UPI / Apple Pay / Google Pay</strong>
+              <p style="font-size: 0.84rem; color: var(--text-muted);">Instant zero-fee digital payment</p>
+            </div>
+          </div>
+
+          <div class="payment-option" onclick="selectPaymentMethod(this, 'Cash on Delivery')">
+            <span>📦</span>
+            <div>
+              <strong>Cash on Delivery (COD)</strong>
+              <p style="font-size: 0.84rem; color: var(--text-muted);">Pay upon receiving your royal package</p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 18px;">
+            🔒 Pay <span id="pay-amount-display">$49.99</span> & Place Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 12. ORDER CONFIRMED ==================== -->
+  <section id="page-confirmed" class="page-view">
+    <div class="container">
+      <div class="confirm-box">
+        <div class="confirm-icon">👑</div>
+        <span class="section-tag">Thank You for Your Order</span>
+        <h2 style="font-size: 2.1rem; margin: 10px 0;">Order Confirmed!</h2>
+        <p style="color: var(--text-muted); margin-bottom: 26px;">
+          Your little luxuries are being carefully wrapped in gold ribbon by our Royal Packing Team.
+        </p>
+
+        <div style="background: var(--bg-cream); border-radius: 16px; padding: 22px; text-align: left; margin-bottom: 28px; border: 1px solid var(--border-soft);">
+          <div class="summary-row"><span>Order Number:</span><strong id="confirmed-order-id">#PR-9021</strong></div>
+          <div class="summary-row"><span>Recipient:</span><strong id="confirmed-customer">Aarav Sharma</strong></div>
+          <div class="summary-row"><span>Delivery Address:</span><strong id="confirmed-address">42 Golden Bamboo Avenue</strong></div>
+          <div class="summary-row"><span>Payment Method:</span><strong id="confirmed-payment">Credit / Debit Card</strong></div>
+          <div class="summary-total"><span>Total Paid:</span><span id="confirmed-total" style="color: var(--gold-dark);">$49.99</span></div>
+        </div>
+
+        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+          <button class="btn-primary" onclick="navigateTo('account')">View in My Account</button>
+          <button class="btn-secondary" onclick="navigateTo('home')">Back to Homepage</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>PANDA ROYALE</h4>
+        <p style="font-size: 0.9rem; line-height: 1.7;">
+          A World of Little Luxuries. Crafting royal plush companions, pastel stationery suites, charm jewelry, and bespoke gift boxes designed to delight.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a onclick="navigateTo('home')">Home</a></li>
+          <li><a onclick="navigateTo('about')">About the Business</a></li>
+          <li><a onclick="navigateTo('collections')">Collections</a></li>
+          <li><a onclick="navigateTo('bestsellers')">Best Sellers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a onclick="navigateTo('gifts')">Custom Gift Builder</a></li>
+          <li><a onclick="navigateTo('account')">My Account & Orders</a></li>
+          <li><a onclick="navigateTo('cart')">Shopping Cart</a></li>
+          <li><a onclick="navigateTo('contact')">Contact Concierge</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Join the Royal Club</h4>
+        <p style="font-size: 0.88rem; margin-bottom: 12px;">Subscribe for early access to limited-edition drops and 15% off your first gift box.</p>
+        <div style="display: flex; gap: 8px;">
+          <input type="email" placeholder="Your email" style="flex:1; padding: 10px; border-radius: 8px; border: none;" />
+          <button class="btn-primary" style="padding: 10px 16px;" onclick="showToast('Welcome to the Panda Royale Club!')">Join</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Panda Royale — A World of Little Luxuries. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
